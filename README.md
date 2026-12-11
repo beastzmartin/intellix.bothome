@@ -44,3 +44,14 @@ All employee names, site tracks, submissions, payslips, budgets and operating fi
 The hosted application determines actual prices, registration availability, enabled modules and access policies. No certification, official price or uptime guarantee is asserted here. The public homepage hostname has not been supplied, so the page omits a canonical URL.
 
 The standalone lint command checks unused TypeScript bindings and frontend isolation rules. The reference frontend's interactive `next lint` setup had no configured ESLint dependency; no ESLint packages were added.
+
+## Verification results
+
+- Strict typecheck, unused-binding lint, and frontend-isolation lint passed.
+- All 12 state-transition regression tests passed.
+- The production build exported a static homepage. Next.js reported 111 kB of first-load JavaScript. The demos load additional code when selected.
+- All 29 browser checks passed against the production export, covering twelve module panels, keyboard dismissal, both themes, the nine-stage handover, client-safe views, shared mobile/desktop state, and the absence of external resource requests during the run.
+- Page widths of 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 px passed horizontal-overflow checks. All twelve module panels were also checked at 320 px.
+- Lighthouse scores, field Core Web Vitals and assistive-technology certification were not measured.
+
+To repeat the browser checks locally after building, copy `tests/browser-checks.html` to `out/browser-checks.html`, run `npm start`, then open `http://localhost:3000/browser-checks.html`. Keep that verification page outside the published site.

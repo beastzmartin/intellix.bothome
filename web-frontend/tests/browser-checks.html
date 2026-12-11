@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Homepage verification</title
+  ><style>
+    body {
+      font: 16px system-ui;
+      margin: 18px;
+    }
+    pre {
+      white-space: pre-wrap;
+    }
+    iframe {
+      border: 1px solid #aaa;
+      height: 620px;
+      max-width: none;
+    }
+  </style>
+  <h1>Production homepage verification</h1>
+  <pre id="result">Running</pre>
+  <iframe title="Production homepage"></iframe>
+  <script>
+    const frame = document.querySelector('iframe'),
+      result = document.querySelector('#result'),
+      log = [],
+      fail = [];
+    const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+    function report(label, ok, detail = '') {
+      (ok ? log : fail).push(label + (detail ? ' ' + detail : ''));
+      result.textContent =
+        'Passed ' +
+        log.length +
+        ' · Failed ' +
+        fail.length +
+        '\n' +
+        fail.join('\n') +
+        '\n' +
+        log.slice(-4).join('\n');
+    }
+    async function wait(fn) {
+      for (let i = 0; i < 90; i++) {
+        const val = fn();
+        if (val) return val;
+        await delay(25);
+      }
+      throw Error('Timed out waiting for ' + String(fn).slice(0, 110));
+    }
+    let d, w;
+    const one = (s) => d.querySelector(s),
+      all = (s) => [...d.querySelectorAll(s)];
+    const byName = (name, root = d) =>
+      [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === name);
+    async function click(el) {
+      if (!el) throw Error('Control missing');
+      el.click();
+      await delay(45);
+    }
+    async function select(label, value) {
+      const el = all('select').find(
+        (e) =>
+          e.getAttribute('aria-label') === label ||
+          e.closest('label')?.querySelector('span')?.textContent === label,
+      );
+      if (!el) throw Error('Missing select ' + label);
+      el.value = value;
+      el.dispatchEvent(new w.Event('change', { bubbles: true }));
+      await delay(45);
+    }
+    async function module(name) {
+      await click(byName(name, one('.sidebar')));
+      await wait(() => one('.panel-head h3')?.textContent === name);
+      await wait(() => one('.panel-head+*'));
+    }
+    async function check(label, fn) {
+      try {
+        await fn();
+        report(label, true);
+      } catch (e) {
+        report(label, false, e.message);
+      }
+    }
+    function expect(val, why) {
+      if (!val) throw Error(why);
+    }
+    async function run() {
+      frame.width = '1440';
+      frame.src = '/';
+      await new Promise((r) => (frame.onload = r));
+      d = frame.contentDocument;
+      w = frame.contentWindow;
+      await check('Hydration and keyboard navigation', async () => {
+        for (let attempt = 0; attempt < 25 && !one('#menu-Product'); attempt++) {
+          await click(byName('Product', one('.site-head')));
+          await delay(60);
+        }
+        await wait(() => one('#menu-Product'));
+        one('#menu-Product').dispatchEvent(
+          new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+        );
+        await wait(() => !one('#menu-Product'));
+      });
+      for (const name of [
+        'Work management',
+        'Completion proof',
+        'Intellix AI',
+        'Attendance',
+        'HRMS & payroll',
+        'Automation',
+        'Reports',
+        'Field operations',
+        'Client portal',
+        'Access & governance',
+        'Integrations',
+        'Ideas',
+      ]) {
+        await check(name, async () => {
+          await module(name);
+          let tabs = all('.app-content [role=tab]');
+          for (const tab of tabs) {
+            await click(tab);
+            expect(tab.getAttribute('aria-selected') === 'true', 'Tab did not activate');
+          }
+          if (name === 'Work management') {
+            await click(byName('List', one('.app-content')));
+            await click(one('.task-link'));
+            expect(one('dialog[open]'), 'Task details failed');
+            await click(byName('Close', one('dialog')));
+          }
+          if (name === 'Intellix AI') {
+            await select('Language', 'Hindi');
+            await click(byName('Review task drafts'));
+            await select('Resolve assignee', 'Arun Das');
+            await click(byName('Confirm two tasks'));
+            expect(one('.app-content').innerText.includes('Two linked tasks'), 'Drafts missing');
+          }
+          if (name === 'Completion proof') {
+            for (const input of all('.evidence-row input')) if (!input.checked) await click(input);
+            await click(byName('Submit for approval'));
+            for (const r of ['Department lead', 'Quality reviewer', 'Client reviewer']) {
+              await select('Review as', r);
+              await click(byName('Approve'));
+            }
+            expect(one('.app-content .tag').textContent === 'Approved', 'Evidence not approved');
+          }
+          if (name === 'Automation') {
+            await click(byName('Run dry test'));
+            expect(one('.ledger').textContent.includes('Would execute'), 'Missing dry-run result');
+          }
+          if (name === 'Reports') {
+            await select('Metric', 'Exceptions');
+            await select('Department', 'Operations');
+            await click(byName('Save snapshot'));
+            expect(
+              one('.app-content details').textContent.includes('Exceptions'),
+              'Snapshot missing',
+            );
+          }
+          if (name === 'Field operations') {
+            await select('Playback', '300×');
+            await click(byName('Play route'));
+            await wait(() => !!byName('Pause route'));
+            await click(byName('Pause route'));
+          }
+          if (name === 'HRMS & payroll') {
+            await click(byName('Payroll', one('.tabs')));
+            await click(byName('Resolve sample exception'));
+            await click(byName('Lock attendance cutoff'));
+            await click(byName('Preview payslip'));
+            expect(one('dialog').textContent.includes('Net payable'), 'Missing payslip');
+            await click(byName('Close', one('dialog')));
+          }
+          if (name === 'Attendance') {
+            await click(byName('Shift', one('.tabs')));
+            for (const n of ['Check in', 'Take break', 'Resume', 'Check out'])
+              await click(byName(n));
+            expect(one('.timer-card').textContent.includes('Checked out'), 'Checkout missing');
+          }
+          if (name === 'Client portal') {
+            await click(byName('External client view', one('.tabs')));
+            expect(
+              !one('.app-content').innerText.includes('Private reviewer note'),
+              'Internal note visible',
+            );
+          }
+          if (name === 'Integrations') {
+            await select('Tool', 'create_task');
+            await click(byName('Approve preview'));
+            expect(one('.app-content').innerText.includes('approved locally'), 'Inspector failed');
+          }
+          if (name === 'Ideas') {
+            await click(byName('Promote to task'));
+            expect(byName('Promote to task').disabled, 'Promotion repeatable');
+          }
+          if (name === 'Access & governance') {
+            await select('Role', 'External client');
+            await select('Resource', 'Payroll');
+            expect(one('.app-content .tag').innerText === 'Restricted', 'Permission result');
+          }
+        });
+      }
+      await check('All nine handover stages and client release', async () => {
+        for (const btn of all('.step-strip button')) {
+          await click(btn);
+          expect(btn.getAttribute('aria-pressed') === 'true', 'Step did not activate');
+        }
+        await module('Client portal');
+        expect(one('.app-content').innerText.includes('Published'), 'Client milestone missing');
+      });
+      await check('Independent tenants and global reset', async () => {
+        await select('Switch workspace', 'Meridian Retail');
+        await module('Work management');
+        expect(one('.app-content').innerText.includes('Inspect shop floor'), 'Wrong workspace');
+        await click(byName('Reset demo'));
+        await wait(() => one('.dash-intro h3'));
+        expect(one('.switcher select').value === 'Acme Logistics', 'Reset failed');
+      });
+      await check('Both themes and independent frame theme', async () => {
+        await click(one('.theme-control'));
+        expect(d.documentElement.dataset.theme === 'dark', 'Global theme');
+        await click(one('[aria-label="Switch demo theme"]'));
+        expect(one('.product-frame').dataset.theme === 'light', 'Isolated theme');
+        await click(one('.theme-control'));
+      });
+      await check('Configurator, industries, FAQ and outgoing destinations', async () => {
+        await select('Workspace', 'Personal');
+        expect(one('.config-card').innerText.includes('Free personal workspace'), 'Plan selection');
+        await select('Industry', 'Enterprise HR');
+        expect(one('.solution-card').innerText.includes('Prepare payroll'), 'Industry selection');
+        for (const s of all('.faq summary')) {
+          await click(s);
+          expect(s.parentElement.open, 'FAQ failed');
+          await click(s);
+        }
+        expect(
+          all('a[href^="https:"]').every((a) => new URL(a.href).hostname === 'dash.intellix.bot'),
+          'External destination',
+        );
+      });
+      for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+        frame.width = width;
+        await delay(55);
+        await check(width + ' px layout', async () => {
+          expect(
+            d.documentElement.scrollWidth <= w.innerWidth + 1,
+            'overflow ' + d.documentElement.scrollWidth + ' / ' + w.innerWidth,
+          );
+          if (width <= 900) {
+            expect(
+              w.getComputedStyle(one('.app-menu')).display !== 'none',
+              'Mobile sidebar toggle',
+            );
+            await click(one('.app-menu'));
+            expect(one('.sidebar').classList.contains('shown'), 'Mobile module navigation');
+            await click(one('.app-menu'));
+          }
+        });
+      }
+      await check('Mobile task completion reaches desktop counters', async () => {
+        const before = Number(one('.mini-stats>div:nth-child(2) b').textContent);
+        await click(byName('Tasks', one('.phone-nav')));
+        await click(byName('Complete task', one('.phone-body')));
+        expect(
+          Number(one('.mini-stats>div:nth-child(2) b').textContent) === before + 1,
+          'Desktop summary did not update',
+        );
+      });
+      await check('All modules fit at 320 px', async () => {
+        frame.width = '320';
+        await delay(80);
+        for (const m of [
+          'Work management',
+          'Completion proof',
+          'Intellix AI',
+          'Attendance',
+          'HRMS & payroll',
+          'Automation',
+          'Reports',
+          'Field operations',
+          'Client portal',
+          'Access & governance',
+          'Integrations',
+          'Ideas',
+        ]) {
+          await module(m);
+          expect(
+            d.documentElement.scrollWidth <= w.innerWidth + 1,
+            m + ' overflows at ' + d.documentElement.scrollWidth,
+          );
+        }
+      });
+      await check('Same-origin static resource log', async () => {
+        const resources = w.performance.getEntriesByType('resource');
+        const bad = resources.filter(
+          (e) => !e.name.startsWith(w.location.origin + '/') || /\/api\/|socket\.io/.test(e.name),
+        );
+        expect(!bad.length, bad.map((e) => e.name).join(','));
+        expect(resources.length > 8, 'Expected local assets');
+        expect(
+          one('meta[http-equiv="Content-Security-Policy"]').content.includes("connect-src 'none'"),
+          'Missing transport policy',
+        );
+      });
+      result.textContent =
+        'FINISHED · ' +
+        log.length +
+        ' passed · ' +
+        fail.length +
+        ' failed\n' +
+        [...fail.map((x) => 'FAIL ' + x), ...log.map((x) => 'PASS ' + x)].join('\n');
+    }
+    run().catch((e) => (result.textContent = 'FAIL ' + e.stack));
+  </script>
+</html>
