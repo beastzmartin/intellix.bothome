@@ -51,6 +51,10 @@ const faqs = [
     'The application evaluates entitlements, seats, workspace modules and role permissions for the requested resource.',
   ],
   [
+    'How does Google Calendar work with IntellixBot?',
+    'You can use Google to sign in. Connecting Calendar is a separate choice in Integrations. IntellixBot creates a dedicated calendar for your assigned tasks and due dates. Turn on event import if you also want events from that calendar to become tasks in your workspace.',
+  ],
+  [
     'Can we integrate our existing tools?',
     'Integrations include calendars, messaging, webhooks and MCP tools. The inspector shows sample configurations and requests.',
   ],
@@ -90,8 +94,8 @@ const groups: [string, [string, string][]][] = [
   [
     'Legal',
     [
-      ['Privacy', appLink('/privacy')],
-      ['Terms', appLink('/terms')],
+      ['Privacy Policy', '/privacy'],
+      ['Terms of Service', '/terms'],
     ],
   ],
 ];
