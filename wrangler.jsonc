@@ -1,0 +1,12 @@
+{
+  "name": "intellixbot-home",
+  "compatibility_date": "2026-12-08",
+  "build": {
+    "cwd": "web-frontend",
+    "command": "npm ci && npm run build"
+  },
+  "assets": {
+    "directory": "./web-frontend/out",
+    "not_found_handling": "404-page"
+  }
+}
