@@ -1,0 +1,14 @@
+.legal-page {
+  width: min(100% - 2.5rem, 45rem);
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+  line-height: 1.65;
+  color: var(--foreground);
+}
+.legal-page main { margin: 2.5rem 0; }
+.legal-page h1 { font-size: clamp(2.2rem, 7vw, 3.5rem); line-height: 1.12; }
+.legal-page h2 { font-size: 1.35rem; margin: 2rem 0 0.4rem; }
+.legal-page p { margin: 0.65rem 0; }
+.legal-page a { text-decoration: underline; text-underline-offset: 0.2em; }
+.legal-page time { color: var(--text-secondary); }
+.legal-page nav { display: flex; flex-wrap: wrap; gap: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.25rem; }
