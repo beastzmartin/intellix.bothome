@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { DemoProvider } from '@/components/public/home/Demo';
 import { Header, Brand, AccountLink } from '@/components/public/home/Navigation';
 import { Hero } from '@/components/public/home/Hero';
@@ -5,6 +6,11 @@ import { Workspace } from '@/components/public/home/Workspace';
 import { WorkflowSection, Solutions, Platform } from '@/components/public/home/Journey';
 import { Pricing } from '@/components/public/home/Pricing';
 import { appLink } from '@/components/public/home/config';
+import { GoogleIntegrations } from '@/components/public/home/GoogleIntegrations';
+
+export const metadata: Metadata = {
+  alternates: { canonical: 'https://intellix.bot/' },
+};
 const faqs = [
   [
     'What is IntellixBot?',
@@ -109,6 +115,7 @@ export default function Page() {
         <Header />
         <main id="main">
           <Hero />
+          <GoogleIntegrations />
           <Workspace />
           <WorkflowSection />
           <Solutions />

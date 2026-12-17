@@ -1847,3 +1847,66 @@ dialog::backdrop {
   grid-column: 1/-1;
   max-height: 98px;
 }
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.google-integrations {
+  padding-block: clamp(30px, 4vw, 56px);
+  margin-bottom: 32px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 96px;
+}
+.google-integrations .section-copy h2 {
+  font-size: clamp(30px, 3.2vw, 48px);
+}
+.google-integrations .section-copy p {
+  max-width: 760px;
+}
+.google-integration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  margin-block: 24px;
+}
+.google-integration-grid article {
+  padding: clamp(18px, 2.5vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+}
+.google-integration-grid article > svg {
+  color: var(--primary-ink);
+  margin-bottom: 14px;
+}
+.google-integrations h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.google-integrations p,
+.google-integrations dd {
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+.google-integrations dt {
+  margin-top: 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.google-integrations dd {
+  margin: 4px 0 0;
+}
+.google-integration-controls {
+  display: grid;
+  gap: 18px;
+}
+.google-integration-controls p {
+  max-width: 860px;
+}
+.google-integration-controls .buttons {
+  gap: 16px;
+}

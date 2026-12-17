@@ -139,8 +139,9 @@ export function Hero() {
           <em>In sync.</em>
         </h1>
         <p>
-          {'Tasks, attendance, and client work in one place.'} Connect people, payroll and
-          automation inside one workspace.
+          IntellixBot is a workspace for managing projects, tasks, attendance, HR, payroll,
+          approvals, field teams and client work. Connect your team’s schedules and automate
+          routine operations.
         </p>
         <div className="cta-row">
           <a className="btn primary" href="#workspace">
@@ -149,9 +150,17 @@ export function Hero() {
           </a>
           <AccountLink className="btn secondary">Create account</AccountLink>
         </div>
-        <a className="text-link" href="#pricing">
-          Compare pricing <ChevronRight size={14} />
-        </a>
+        <div className="hero-links">
+          <a className="text-link" href="#pricing">
+            Compare pricing <ChevronRight size={14} />
+          </a>
+          <a className="text-link" href="#google-integrations">
+            Google integrations &amp; data use <ChevronRight size={14} />
+          </a>
+          <a className="text-link" href="/privacy">
+            Privacy Policy <ChevronRight size={14} />
+          </a>
+        </div>
       </div>
       <div className="stack-panel">
         <div className="stack-heading">
