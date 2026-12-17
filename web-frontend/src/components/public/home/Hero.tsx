@@ -157,7 +157,7 @@ export function Hero() {
           <a className="text-link" href="#google-integrations">
             Google integrations &amp; data use <ChevronRight size={14} />
           </a>
-          <a className="text-link" href="/privacy">
+          <a className="text-link" href="/privacy-policy">
             Privacy Policy <ChevronRight size={14} />
           </a>
         </div>
