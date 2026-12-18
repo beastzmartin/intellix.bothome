@@ -12,3 +12,5 @@
 .legal-page a { text-decoration: underline; text-underline-offset: 0.2em; }
 .legal-page time { color: var(--text-secondary); }
 .legal-page nav { display: flex; flex-wrap: wrap; gap: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+
+.legal-page .brand { width: fit-content; text-decoration: none; }

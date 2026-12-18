@@ -134,17 +134,27 @@ section[id] {
   color: var(--primary-ink);
 }
 .brand-mark {
-  background: var(--primary);
-  color: white;
-  width: 33px;
-  height: 33px;
+  background: #fdfdfd;
+  width: 34px;
+  height: 34px;
   display: grid;
-  place-content: center;
+  place-items: center;
   border-radius: 7px;
-  font-family: Georgia, serif;
-  font-weight: 700;
-  font-size: 25px;
+  flex: 0 0 auto;
+  overflow: hidden;
   margin-right: 10px;
+}
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.45);
+}
+.frame-bar .demo-brand-mark {
+  width: 24px;
+  height: 24px;
+  margin-right: 0;
 }
 .main-nav {
   gap: clamp(10px, 1.6vw, 28px);
@@ -452,18 +462,6 @@ kbd,
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-}
-.window-dots {
-  display: flex;
-  gap: 4px;
-  padding-right: 7px;
-}
-.window-dots i {
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--border-strong);
-  border-radius: 50%;
-  background: var(--surface-active);
 }
 .sample {
   color: var(--text-secondary);
@@ -1546,7 +1544,6 @@ dialog::backdrop {
   .brand-mark {
     width: 29px;
     height: 29px;
-    font-size: 22px;
     margin-right: 7px;
   }
   .head-actions .sign-in {

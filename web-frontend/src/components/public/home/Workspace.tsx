@@ -33,6 +33,7 @@ import { Dialog, Tag, useDemo } from './Demo';
 import { visibleTasks, modules, timeline, workspaces, type Module } from './model';
 import { reportSeries } from './analytics';
 import { Chart } from './Insights';
+import { BrandMark } from './Brand';
 const Work = dynamic(() => import('./Work').then((x) => x.Work)),
   Proof = dynamic(() => import('./Work').then((x) => x.Proof)),
   Voice = dynamic(() => import('./Intelligence').then((x) => x.Voice)),
@@ -202,11 +203,7 @@ function Environment() {
     >
       <div className="frame-bar">
         <div className="line">
-          <span className="window-dots" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
+          <BrandMark className="demo-brand-mark" />
           <span className="mono">workspace / {w.name.toLowerCase().replaceAll(' ', '-')}</span>
         </div>
         <div className="sample">

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import './home.css';
+import { site } from '@/components/public/home/config';
 const sans = localFont({
   src: [
     { path: './fonts/ibm-plex-sans-latin-400-normal.woff2', weight: '400' },
@@ -23,10 +24,18 @@ const title = 'IntellixBot — The intelligent operations workspace';
 const description =
   'Explore tasks, workforce attendance, payroll and automation in one interactive IntellixBot workspace.';
 export const metadata: Metadata = {
+  metadataBase: new URL('https://intellix.bot'),
   title,
   description,
-  openGraph: { title, description, type: 'website' },
-  twitter: { card: 'summary', title, description },
+  icons: {
+    icon: { url: site.logo, type: 'image/png', sizes: '512x512' },
+    apple: { url: site.logo, sizes: '512x512' },
+  },
+  openGraph: {
+    title, description, type: 'website', siteName: site.name,
+    images: [{ url: site.logo, width: 512, height: 512, alt: 'IntellixBot logo' }],
+  },
+  twitter: { card: 'summary', title, description, images: [site.logo] },
 };
 export const viewport: Viewport = { colorScheme: 'light dark' };
 const theme =
@@ -51,6 +60,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               name: 'IntellixBot',
               applicationCategory: 'BusinessApplication',
               operatingSystem: 'Web',
+              url: 'https://intellix.bot/',
+              image: 'https://intellix.bot' + site.logo,
               description,
             }),
           }}

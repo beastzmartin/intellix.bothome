@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { DemoProvider } from '@/components/public/home/Demo';
-import { Header, Brand, AccountLink } from '@/components/public/home/Navigation';
+import { Header, AccountLink } from '@/components/public/home/Navigation';
+import { Brand } from '@/components/public/home/Brand';
 import { Hero } from '@/components/public/home/Hero';
 import { Workspace } from '@/components/public/home/Workspace';
 import { WorkflowSection, Solutions, Platform } from '@/components/public/home/Journey';

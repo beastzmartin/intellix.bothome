@@ -4,7 +4,7 @@ export const site = {
   origin: 'https://dash.intellix.bot',
   registration: true,
   affiliate: false,
-  logo: 'I',
+  logo: '/brand/intellixbot-logo.png',
   primary: '#4f46e5',
   social: [],
   contact: '/contact',

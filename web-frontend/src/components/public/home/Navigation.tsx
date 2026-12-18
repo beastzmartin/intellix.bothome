@@ -27,7 +27,8 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useDemo, jump } from './Demo';
-import { appLink, site } from './config';
+import { appLink } from './config';
+import { Brand } from './Brand';
 import { type Module } from './model';
 type Entry = [string, string, Module, LucideIcon];
 const groups: { name: string; items: Entry[] }[] = [
@@ -68,16 +69,6 @@ const groups: { name: string; items: Entry[] }[] = [
     ],
   },
 ];
-export function Brand() {
-  return (
-    <a href="#top" className="brand" aria-label="IntellixBot home">
-      <span aria-hidden="true" className="brand-mark">
-        {site.logo}
-      </span>
-      Intellix<span className="brand-end">Bot</span>
-    </a>
-  );
-}
 export function AccountLink({
   children,
   path = '/register',
