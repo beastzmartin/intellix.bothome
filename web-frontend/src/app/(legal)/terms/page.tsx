@@ -1,4 +1,4 @@
-import { appLink } from '@/components/public/home/config';
+import { appLink, company } from '@/components/public/home/config';
 
 export const metadata = {
   title: 'Terms of Service | IntellixBot',
@@ -9,8 +9,8 @@ export default function TermsPage() {
   return (
     <article>
       <h1>Terms of Service</h1>
-      <p>Updated <time dateTime="2026-12-17">17 December 2026</time></p>
-      <p>These terms apply when you use the IntellixBot website or workspace. If you use the service on behalf of an organization, you must have its permission. A separate written agreement with your organization governs where its terms differ.</p>
+      <p>Updated <time dateTime="2026-12-24">24 December 2026</time></p>
+      <p>These terms govern your use of the IntellixBot website and workspace provided by {company.name} (LLPIN {company.llpin}). If you use the service on behalf of an organization, you must have its permission. A separate written agreement with your organization governs where its terms differ.</p>
 
       <h2>Your account and workspace</h2>
       <p>Provide accurate account details, protect your sign-in methods and report suspected unauthorized access. Workspace administrators manage membership, roles, enabled features and access to organization records. Use only the workspaces and records you are authorized to access.</p>

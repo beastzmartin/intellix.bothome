@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { DemoProvider } from '@/components/public/home/Demo';
 import { Header, AccountLink } from '@/components/public/home/Navigation';
 import { Brand } from '@/components/public/home/Brand';
+import { CompanyDetails } from '@/components/public/home/CompanyDetails';
 import { Hero } from '@/components/public/home/Hero';
 import { Workspace } from '@/components/public/home/Workspace';
 import { WorkflowSection, Solutions, Platform } from '@/components/public/home/Journey';
@@ -188,6 +189,9 @@ export default function Page() {
                 ))}
               </div>
             ))}
+          </div>
+          <div className="wrap footer-company">
+            <CompanyDetails />
           </div>
         </footer>
       </div>

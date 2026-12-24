@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Boxes, ChevronRight, Hexagon, Layers3, Play, Users, Workflow } from 'lucide-react';
 import { jump, useDemo } from './Demo';
 import { AccountLink } from './Navigation';
+import { company } from './config';
 import type { Module } from './model';
 const layers = [
   {
@@ -139,7 +140,7 @@ export function Hero() {
           <em>In sync.</em>
         </h1>
         <p>
-          IntellixBot is a workspace for managing projects, tasks, attendance, HR, payroll,
+          IntellixBot by {company.name} is a workspace for managing projects, tasks, attendance, HR, payroll,
           approvals, field teams and client work. Connect your team’s schedules and automate
           routine operations.
         </p>

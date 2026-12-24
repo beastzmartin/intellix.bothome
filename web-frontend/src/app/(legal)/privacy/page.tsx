@@ -1,4 +1,4 @@
-import { appLink } from '@/components/public/home/config';
+import { appLink, company } from '@/components/public/home/config';
 
 export const metadata = {
   title: 'Privacy Policy | IntellixBot',
@@ -9,8 +9,8 @@ export default function PrivacyPage() {
   return (
     <article>
       <h1>Privacy Policy</h1>
-      <p>Updated <time dateTime="2026-12-17">17 December 2026</time></p>
-      <p>This policy explains how IntellixBot handles personal information on our public website and in our operations workspace. If you use a workspace provided by your employer or client, that organization also decides which records to collect, who can see them and how long it needs them.</p>
+      <p>Updated <time dateTime="2026-12-24">24 December 2026</time></p>
+      <p>IntellixBot is a product operated by {company.name} (LLPIN {company.llpin}). This policy explains how IntellixBot handles personal information on our public website and in our operations workspace. If you use a workspace provided by your employer or client, that organization also decides which records to collect, who can see them and how long it needs them.</p>
 
       <h2>The website and your workspace</h2>
       <p>The public homepage uses sample records. Your browser can remember your theme preference. In the signed-in app, we process account and contact details, session and security records, support requests and the records you or your organization enter. Depending on the modules enabled, these can include tasks, files, approvals, attendance, shift location or verification evidence, and HR or payroll records. We use them to provide the features you use, control access, troubleshoot problems and protect accounts.</p>

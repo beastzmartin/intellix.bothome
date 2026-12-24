@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import './home.css';
-import { site } from '@/components/public/home/config';
+import { company, site } from '@/components/public/home/config';
 const sans = localFont({
   src: [
     { path: './fonts/ibm-plex-sans-latin-400-normal.woff2', weight: '400' },
@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://intellix.bot'),
   title,
   description,
+  publisher: company.name,
   icons: {
     icon: { url: site.logo, type: 'image/png', sizes: '512x512' },
     apple: { url: site.logo, sizes: '512x512' },
@@ -62,6 +63,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               operatingSystem: 'Web',
               url: 'https://intellix.bot/',
               image: 'https://intellix.bot' + site.logo,
+              publisher: {
+                '@type': 'Organization',
+                name: company.name,
+                legalName: company.name,
+                url: company.website,
+                identifier: company.llpin,
+                address: company.registeredAddress,
+              },
               description,
             }),
           }}
